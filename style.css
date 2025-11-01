@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&family=Great+Vibes&display=swap');
+
+/* --------- Base / original look (preserved) --------- */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+    overflow: hidden;
+}
+
+.title {
+    position: absolute;
+    top: 20px;
+    font-size: 2.5rem;
+    font-family: 'Great Vibes', cursive;
+    text-shadow: 0 0 10px #ff006a;
+}
+
+/* Shayari container */
+#shayari {
+    font-size: 2rem;
+    width: 80%;
+    min-height: 200px;
+    text-shadow: 0 0 15px #ff006a;
+}
+
+/* Each line of shayari */
+.line {
+    font-size: 1.7rem;
+    margin-bottom: 15px;
+    font-family: 'Poppins', sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    text-shadow: 0 0 12px rgba(255, 0, 102, 0.6);
+    letter-spacing: 1px;
+}
+
+/* Typing Cursor */
+.line::after {
+    content: "__";
+    animation: blink 0.7s infinite;
+    margin-left: 6px;
+}
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    50.01%, 100% { opacity: 0; }
+}
+
+/* Signature */
+.signature {
+    font-size: 1.4rem;
+    margin-top: 25px;
+    opacity: 0;
+    animation: fadeIn 2s forwards;
+    font-style: italic;
+    font-weight: 600;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Buttons */
+.controls {
+    position: absolute;
+    bottom: 30px;
+    display: flex;
+    gap: 12px;
+    z-index: 30;
+}
+button {
+    padding: 10px 18px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    backdrop-filter: blur(6px);
+    transition: 0.25s;
+}
+button:hover { background: rgba(255,255,255,0.22); }
+
+/* Floating hearts kept (subtle) */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: rgba(255,255,255,0.7);
+    font-size: 22px;
+    animation: float 8s infinite ease-in;
+}
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity:1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity:0; }
+}
+
+/* ----------------- New: particles + hearts + sparkles (purple-blue mix) ----------------- */
+
+/* particle layer covers whole screen */
+#particles {
+    position: fixed;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* basic soft light particle */
+.particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    filter: blur(6px);
+    opacity: 0.8;
+    transform: translateY(0);
+    will-change: transform, opacity;
+}
+
+/* heart particle */
+.p-heart {
+    position: absolute;
+    font-size: 18px;
+    filter: blur(0.6px);
+    opacity: 0.9;
+    transform: translateY(0);
+}
+
+/* tiny spark */
+.spark {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    filter: blur(1px);
+    opacity: 0.95;
+}
+
+/* animations for float up */
+@keyframes floatUpSlow {
+    0% { transform: translateY(110vh) translateX(0) scale(0.8); opacity: 0.6; }
+    100% { transform: translateY(-10vh) translateX(30px) scale(1.4); opacity: 0; }
+}
+@keyframes floatUpMed {
+    0% { transform: translateY(110vh) translateX(0) scale(0.9); opacity: 0.7; }
+    100% { transform: translateY(-10vh) translateX(-20px) scale(1.1); opacity: 0; }
+}
+@keyframes floatUpFast {
+    0% { transform: translateY(110vh) translateX(0) scale(0.7); opacity: 1; }
+    100% { transform: translateY(-10vh) translateX(40px) scale(1.0); opacity: 0; }
+}
+
+/* ----------------- Birthday blast + fireworks style ----------------- */
+
+/* container for birthday message (centered above content) */
+#birthdayMsg {
+    position: absolute;
+    z-index: 60;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* the popping birthday text */
+.birthdayText {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ffe3e8; /* same soft light-pink */
+    text-shadow:
+        0 0 6px #ff8cbb,
+        0 0 12px #ff69a5,
+        0 0 20px #ff55aa;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 1 !important;
+    animation: none !important; /* prevent fade */
+    z-index: 9999;
+}
+
+
+
+.pulse {
+    animation: pulseGlow 1.8s infinite alternate;
+}
+
+@keyframes pulseGlow {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        text-shadow:
+            0 0 8px #ffffff,
+            0 0 18px #ff55dd,
+            0 0 36px #ff0099;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.12);
+        text-shadow:
+            0 0 10px #ffffff,
+            0 0 26px #ff4dce,
+            0 0 50px #ff0099;
+    }
+}
+
+
+
+/* glowing pulse while visible */
+.birthdayText.pulse {
+    animation: pulseGlow 1.6s infinite;
+}
+@keyframes popIn {
+    0% { transform: scale(0.1) rotate(-10deg); opacity: 0; filter: blur(6px); }
+    60% { transform: scale(1.25) rotate(6deg); opacity: 1; filter: blur(0); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+@keyframes pulseGlow {
+    0% { text-shadow: 0 0 10px rgba(140,100,255,0.9); transform: scale(1); }
+    50% { text-shadow: 0 0 30px rgba(100,150,255,0.95); transform: scale(1.03); }
+    100% { text-shadow: 0 0 10px rgba(140,100,255,0.9); transform: scale(1); }
+}
+
+/* Firework pieces */
+.firework {
+    position: fixed;
+    width: 6px;
+    height: 12px;
+    border-radius: 2px;
+    pointer-events: none;
+    opacity: 1;
+    transform-origin: center;
+}
+
+/* firework animation (radial outward) */
+@keyframes fireBurst {
+    0% { transform: translateY(0) scale(0.6) rotate(0); opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(200vh) scale(0.9) rotate(720deg); opacity: 0; }
+}
+
+/* fading helper */
+.fadeOut {
+    transition: opacity 1s ease, transform 1s ease;
+    opacity: 0 !important;
+    transform: translateY(-10px);
+}
+
+/* cleanup z-index: ensure particles behind content but ahead of background */
+#particles, .confetti, .firework { z-index: 10; }
+#shayari, .line { z-index: 20; }
+.controls { z-index: 40; }
